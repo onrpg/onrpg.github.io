@@ -48,6 +48,23 @@ figcaption span { display: block; color: var(--gold); margin: 4px 0; }
 figure.boss { border-color: var(--blood); }
 .boss > img { object-fit: contain; image-rendering: pixelated; padding-top: 22px; background: radial-gradient(ellipse at 50% 100%, #1f6b55, #100d11 70%); }
 
+video { width: 100%; height: auto; display: block; background: #0c0a0d; }
+.clip { position: relative; }
+.clip video { cursor: pointer; }
+.stop { position: absolute; right: 8px; bottom: 8px; font: 19px/1 Jersey, monospace; color: var(--bone); background: #0c0a0dd9; border: 2px solid #4a4049; padding: 6px 10px; cursor: pointer; opacity: 0; }
+.clip:hover .stop, .stop:focus-visible { opacity: 1; }
+.stop:focus-visible { outline: 3px solid var(--crypt); }
+@media (hover: none) { .stop { opacity: .75; } }
+.lesson { margin: 0 auto 22px; }
+.six figure { grid-column: span 2; }
+.six figcaption { padding: 14px 16px 18px; }
+.six figcaption b { font-size: 32px; }
+.sub { text-align: center; margin: 56px 0 26px; }
+.versus figure:last-child { border-color: var(--gold); }
+.jewels { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; color: var(--dim); }
+.jewels img { display: block; width: 84px; margin: 0 0 10px -8px; }
+.jewels b { display: block; font: 400 32px/1.1 Jacquard, serif; color: var(--gold); margin-bottom: 4px; }
+
 .facts { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 40px; padding: 0; }
 .facts div { border-top: 2px solid #4a4049; padding-top: 14px; }
 dt { font: 34px/1.1 Jacquard, serif; color: var(--gold); margin-bottom: 6px; }
@@ -67,7 +84,8 @@ footer { text-align: center; padding: 36px 20px 48px; color: var(--dim); font-si
 
 @media (max-width: 860px) {
   .classes, .downloads, .facts { grid-template-columns: 1fr; }
-  figure { grid-column: 1 / -1; }
+  figure, .six figure { grid-column: 1 / -1; }
+  .jewels { grid-template-columns: 1fr 1fr; }
   .wrap { padding: 60px 18px; }
   nav { grid-template-columns: repeat(4, 1fr); font-size: 20px; }
   nav .brand { grid-column: 1 / -1; grid-row: 1; padding: 8px 0 0; font-size: 34px; }
