@@ -1,11 +1,11 @@
-# Puts the page out: when it changes, and twice an hour with a new ranking. Nothing is committed, so it may only read this repository.
+# Puts the page out: when it changes, and once an hour with a new ranking. Nothing is committed, so it may only read this repository.
 # The secrets GAME_SERVER (host:port) and GAME_CERTIFICATE (its certificate, the only one that is believed) say where the ranking comes from.
 name: page
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "13,43 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 permissions:
   contents: read
