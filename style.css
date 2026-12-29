@@ -12,9 +12,9 @@ h1, .brand { font-family: Jacquard, serif; }  /* the gothic letters are for the 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 88px 24px; }
 
 header { position: fixed; inset: 0 0 auto; z-index: 5; background: linear-gradient(#0c0a0df2, #0c0a0dcc); border-bottom: 2px solid #3a323a; }
-nav { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr; align-items: center; text-align: center; }
+nav { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr) 1.8fr repeat(3, 1fr); align-items: center; text-align: center; }
 nav a { text-decoration: none; padding: 14px 6px; color: var(--dim); }
-nav a:hover { color: var(--gold); }
+nav a:hover, nav [aria-current] { color: var(--gold); }
 nav .brand { font-size: 40px; padding: 10px 6px; color: var(--bone); }
 
 .hero { min-height: min(100svh, 1080px); display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 0 20px 56px;
@@ -34,6 +34,32 @@ h2 { font-size: clamp(42px, 6vw, 62px); text-align: center; color: #efe4d0; }
 h3 { font-size: 38px; color: var(--gold); }
 
 .panel { border: 24px solid; border-image: url(img/panel.png) 24 fill / 24px; image-rendering: pixelated; padding: 6px 8px; }
+.latest { border-bottom: 2px solid #3a323a; }
+.latest .wrap { padding-block: 56px; }
+.latest-list { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.latest-list article { border-top: 2px solid #4a4049; padding-top: 14px; }
+.latest-list h3 { font-size: 32px; margin: 8px 0; }
+.latest-list h3 a, .post h2 a { text-decoration: none; }
+.latest-list h3 a:hover, .post h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.latest-list p:last-child, .tag { color: var(--dim); }
+.tag b { font-weight: 400; color: var(--crypt); }
+.tag.fixes b { color: #e58a7c; }
+.tag span { margin-left: 10px; }
+.more { text-align: center; margin-top: 34px; }
+.more a { color: var(--gold); text-underline-offset: 4px; }
+
+.news { max-width: 860px; padding-top: 130px; }
+.news h1 { font: 400 clamp(42px, 6vw, 62px)/1 Jersey, monospace; text-align: center; color: #efe4d0; }
+.post { border-top: 2px solid #4a4049; padding: 26px 0 52px; }
+.post h2 { font-size: clamp(36px, 5vw, 46px); text-align: left; margin: 6px 0 18px; }
+.post h3 { font-size: 30px; margin: 26px 0 8px; }
+.post p + p { margin-top: 10px; }
+.post > p:not(.tag) b { font-weight: 400; color: #efe4d0; }
+.post ul { padding-left: 1.1em; }
+.post li { margin-top: 6px; text-wrap: pretty; }
+.post li::marker { color: var(--gold); }
+code { font: inherit; color: var(--crypt); }
+
 .classes, .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .classes { text-align: center; }
 .stand { height: 260px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 18px; background: radial-gradient(ellipse 45% 14% at 50% 97%, #6fe0b455, transparent), radial-gradient(ellipse at 50% 60%, #35505055, transparent 65%); }
@@ -88,7 +114,10 @@ footer { text-align: center; padding: 36px 20px 48px; color: var(--dim); font-si
   figure, .six figure { grid-column: 1 / -1; }
   .jewels { grid-template-columns: 1fr 1fr; }
   .wrap { padding: 60px 18px; }
-  nav { grid-template-columns: repeat(4, 1fr); font-size: 20px; }
+  .latest-list { grid-template-columns: 1fr; gap: 26px; }
+  .latest .wrap { padding: 44px 18px; }
+  .news.wrap { padding-top: 124px; }
+  nav { grid-template-columns: repeat(6, auto); font-size: 19px; }
   nav .brand { grid-column: 1 / -1; grid-row: 1; padding: 8px 0 0; font-size: 34px; }
   nav a { padding: 6px 2px 10px; }
   html { scroll-padding-top: 90px; }
