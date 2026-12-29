@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"                    # not at minute 0: GitHub is busiest then, and delays or drops what is scheduled
   workflow_dispatch:
 permissions:
   contents: read
