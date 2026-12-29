@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking - MMORPG</title>
+<meta name="description" content="The hundred first characters by level and by playtime, of all classes and of each one.">
+<meta property="og:title" content="MMORPG ranking">
+<meta property="og:description" content="The hundred first characters by level and by playtime, of all classes and of each one.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a href="news.html">News</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="index.html#crafting">Crafting</a>
+    <a class="brand" href="index.html">MMORPG</a>
+    <a href="index.html#world">World</a>
+    <a href="index.html#download">Download</a>
+    <a href="ranking.html" aria-current="page">Ranking</a>
+  </nav>
+</header>
+
+<main class="wrap news">
+  <h1>Ranking</h1>
+  <div class="rule" style="--emblem: url(img/emblem_buried_throne.png)"></div>
+  <p class="intro" id="intro"></p>
+  <div class="filter by" role="group" aria-label="Ranking">
+    <button type="button" data-by="level">Level</button>
+    <button type="button" data-by="playtime">Playtime</button>
+  </div>
+  <div class="filter" role="group" aria-label="Class">
+    <button type="button" data-class="all">All classes</button>
+    <button type="button" data-class="dark_warrior">Dark Warrior</button>
+    <button type="button" data-class="dark_elf">Dark Elf</button>
+    <button type="button" data-class="dark_mage">Dark Mage</button>
+  </div>
+  <p class="told" id="told" role="status">Loading the ranking.</p>
+  <table class="ranking" id="table" hidden>
+    <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Class</th><th scope="col" id="what">Level</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <noscript><p class="told">The ranking needs JavaScript.</p></noscript>
+</main>
+
+<footer><p>MMORPG, a working title.</p><p>Fonts: Jacquard 12 and Jersey 10, under the SIL Open Font License.</p></footer>
+<script>
+// ranking.json: {"updated": time, "level": {"all": [{"name", "class", "level"}], "dark_warrior": [...], ...}, "playtime": {the same, with "minutes"}}, each list already in order.
+// The address says what is shown: #dark_elf, #playtime, #playtime-dark_elf.
+const names = { dark_warrior: "Dark Warrior", dark_elf: "Dark Elf", dark_mage: "Dark Mage" };
+const table = document.getElementById("table"), told = document.getElementById("told"), buttons = document.querySelectorAll("[data-by], [data-class]");
+const rankings = {
+  level: { title: "Level", intro: "The top 100 by level. Between equals, the one with more experience comes first.", value: c => c.level },
+  playtime: { title: "Playtime", intro: "The top 100 by time spent in the world, counted since this ranking began.", value: c => c.minutes < 60 ? c.minutes + " min" : Math.floor(c.minutes / 60).toLocaleString("en-US") + " h" },
+};
+let data, by, chosen;
+function show() {
+  const parts = location.hash.slice(1).split("-");
+  by = parts.includes("playtime") ? "playtime" : "level";
+  chosen = parts.find(p => Object.hasOwn(names, p)) ?? "all";
+  buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.by === by || b.dataset.class === chosen));
+  document.getElementById("intro").textContent = rankings[by].intro;
+  document.getElementById("what").textContent = rankings[by].title;
+  if (!data) return;
+  const list = data[by]?.[chosen] ?? [];
+  table.tBodies[0].replaceChildren(...list.slice(0, 100).map((c, i) => {
+    const row = document.createElement("tr");
+    [i + 1, c.name, names[c.class] ?? "", rankings[by].value(c)].forEach(text => row.insertCell().textContent = text);
+    return row;
+  }));
+  table.hidden = !list.length;
+  told.textContent = list.length ? "Updated " + new Date(data.updated).toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" }) : "Nobody here yet.";
+}
+buttons.forEach(b => b.onclick = () => {
+  const to = { by, chosen, ...(b.dataset.by ? { by: b.dataset.by } : { chosen: b.dataset.class }) };
+  const hash = [to.by === "level" ? "" : to.by, to.chosen === "all" ? "" : to.chosen].filter(Boolean).join("-");
+  history.replaceState(null, "", hash ? "#" + hash : location.pathname);
+  show();
+});
+addEventListener("hashchange", show);
+show();
+fetch("ranking.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { data = d; show(); })
+  .catch(() => { told.textContent = "The ranking could not be loaded. Try again in a few minutes."; });
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Puts the page out: when it changes, and twice an hour with a new ranking. Nothing is committed, so it may only read this repository.
+# The secrets GAME_SERVER (host:port) and GAME_CERTIFICATE (its certificate, the only one that is believed) say where the ranking comes from.
+name: page
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: page
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.out.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The ranking
+        env:
+          GAME_SERVER: ${{ secrets.GAME_SERVER }}
+          GAME_CERTIFICATE: ${{ secrets.GAME_CERTIFICATE }}
+        run: .github/ranking.sh ranking.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - uses: actions/deploy-pages@v5
+        id: out

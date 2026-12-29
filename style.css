@@ -60,6 +60,21 @@ h3 { font-size: 38px; color: var(--gold); }
 .post li::marker { color: var(--gold); }
 code { font: inherit; color: var(--crypt); }
 
+.filter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.filter.by { grid-template-columns: repeat(2, 1fr); width: calc(50% - 6px); margin: 0 auto 12px; }
+.filter button { font: inherit; color: var(--dim); background: none; cursor: pointer; padding: 2px 0; border: 12px solid; border-image: url(img/button_normal.png) 12 fill / 12px; image-rendering: pixelated; }
+.filter button:hover, .filter [aria-pressed=true] { color: var(--gold); border-image-source: url(img/button_hover.png); }
+.filter button:focus-visible { outline: 3px solid var(--crypt); }
+.told { text-align: center; color: var(--dim); margin: 22px 0; }
+.ranking { width: 100%; border-collapse: collapse; table-layout: fixed; }  /* fixed: the columns stay where they are from one class to another */
+.ranking th { font-weight: 400; color: var(--dim); text-align: left; }
+.ranking th, .ranking td { padding: 9px 12px; border-bottom: 2px solid #2a242b; }
+.ranking td:nth-child(3) { color: var(--dim); }
+.ranking :is(th, td):is(:first-child, :last-child) { width: 5em; text-align: right; font-variant-numeric: tabular-nums; }
+.ranking :is(th, td):first-child { padding-right: 28px; }
+.ranking tbody tr:nth-child(-n+3) :is(td:first-child, td:nth-child(2)) { color: var(--gold); }
+.ranking tbody tr:hover { background: #161218; }
+
 .classes, .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .classes { text-align: center; }
 .stand { height: 260px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 18px; background: radial-gradient(ellipse 45% 14% at 50% 97%, #6fe0b455, transparent), radial-gradient(ellipse at 50% 60%, #35505055, transparent 65%); }
@@ -117,6 +132,12 @@ footer { text-align: center; padding: 36px 20px 48px; color: var(--dim); font-si
   .latest-list { grid-template-columns: 1fr; gap: 26px; }
   .latest .wrap { padding: 44px 18px; }
   .news.wrap { padding-top: 124px; }
+  .filter, .filter.by { grid-template-columns: 1fr 1fr; width: auto; }
+  .filter.by { margin-bottom: 26px; }
+  .ranking th, .ranking td { padding: 8px 6px; }
+  .ranking :is(th, td):first-child { width: 3.4em; }
+  .ranking :is(th, td):last-child { width: 4.6em; }
+  .ranking :is(th, td):first-child { padding-right: 14px; }
   nav { grid-template-columns: repeat(6, auto); font-size: 19px; }
   nav .brand { grid-column: 1 / -1; grid-row: 1; padding: 8px 0 0; font-size: 34px; }
   nav a { padding: 6px 2px 10px; }
